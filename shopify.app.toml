@@ -39,3 +39,16 @@ redirect_urls = [ "https://lovelist-bay.vercel.app/auth/callback" ]
 
 [build]
 automatically_update_urls_on_dev = true
+
+# Acceso a la red en la tienda online (obligatorio desde diciembre de 2026 para
+# apps con extensión de tema o app proxy):
+# https://shopify.dev/docs/apps/build/security/storefront/declare-network-access
+#
+# allowed_sources vacía a propósito: en la tienda, lovelist.js y lovelist.css
+# los sirve Shopify (assets de la extensión) y todas las llamadas van al app
+# proxy /apps/lovelist, que la tienda sirve desde su propio dominio.
+# wa.me es solo un ENLACE (compartir la lista por WhatsApp): declararlo evita
+# el aviso de «estás saliendo de la tienda».
+[network_access]
+allowed_sources = []
+allowed_navigation_hosts = ["wa.me"]
